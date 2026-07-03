@@ -66,6 +66,9 @@ kotlin {
                 implementation(project(":core:common"))
                 implementation(libs.bundles.ktor.common)
                 implementation(libs.koin.core)
+                implementation(libs.napier)
+                implementation(libs.xmlutil.serialization)
+                implementation(libs.ktor.serialization.kotlinx.xml)
             }
         }
 

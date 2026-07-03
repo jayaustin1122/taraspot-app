@@ -29,7 +29,6 @@ dependencyResolutionManagement {
 }
 
 include(":composeApp")
-include(":shared")
 include(":core:common")
 include(":core:network")
 include(":core:database")
@@ -40,4 +39,6 @@ include(":core:ui")
 include(":core:session")
 include(":feature:auth")
 include(":feature:home")
+include(":core:domain")
+include(":core:data")
 include(":di")

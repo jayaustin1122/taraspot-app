@@ -2,6 +2,8 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.androidLint)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
 }
 
 kotlin {
@@ -33,23 +35,59 @@ kotlin {
     // A step-by-step guide on how to include this library in an XCode
     // project can be found here:
     // https://developer.android.com/kotlin/multiplatform/migrate
-    val xcfName = "diKit"
+    val xcfName = "Shared"
 
     iosX64 {
         binaries.framework {
             baseName = xcfName
+            export(project(":feature:auth"))
+            export(project(":feature:home"))
+            export(project(":core:common"))
+            export(project(":core:network"))
+            export(project(":core:database"))
+            export(project(":core:datastore"))
+            export(project(":core:session"))
+            export(project(":core:designsystem"))
+            export(project(":core:navigation"))
+            export(project(":core:ui"))
+            export(project(":core:domain"))
+            export(project(":core:data"))
         }
     }
 
     iosArm64 {
         binaries.framework {
             baseName = xcfName
+            export(project(":feature:auth"))
+            export(project(":feature:home"))
+            export(project(":core:common"))
+            export(project(":core:network"))
+            export(project(":core:database"))
+            export(project(":core:datastore"))
+            export(project(":core:session"))
+            export(project(":core:designsystem"))
+            export(project(":core:navigation"))
+            export(project(":core:ui"))
+            export(project(":core:domain"))
+            export(project(":core:data"))
         }
     }
 
     iosSimulatorArm64 {
         binaries.framework {
             baseName = xcfName
+            export(project(":feature:auth"))
+            export(project(":feature:home"))
+            export(project(":core:common"))
+            export(project(":core:network"))
+            export(project(":core:database"))
+            export(project(":core:datastore"))
+            export(project(":core:session"))
+            export(project(":core:designsystem"))
+            export(project(":core:navigation"))
+            export(project(":core:ui"))
+            export(project(":core:domain"))
+            export(project(":core:data"))
         }
     }
 
@@ -72,6 +110,8 @@ kotlin {
                 api(project(":core:designsystem"))
                 api(project(":core:navigation"))
                 api(project(":core:ui"))
+                api(project(":core:domain"))
+                api(project(":core:data"))
                 api(libs.koin.core)
                 api(libs.bundles.koin.compose.bundle)
             }

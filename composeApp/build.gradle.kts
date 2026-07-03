@@ -24,17 +24,20 @@ kotlin {
 }
 
 dependencies {
-    implementation(project(":feature:auth"))
-    implementation(project(":feature:home"))
-    implementation(project(":core:designsystem"))
-    implementation(project(":core:navigation"))
-    implementation(project(":core:common"))
-    implementation(project(":shared"))
+    // Dependency Injection Hub (brings in all features & cores transitively)
+    implementation(project(":di"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.material3)
     implementation(libs.compose.uiToolingPreview)
     debugImplementation(libs.compose.uiTooling)
+    
+    // Koin DI
+    implementation(libs.koin.android)
+    implementation(libs.bundles.koin.compose.bundle)
+
+    // Silence SLF4J warnings
+    implementation(libs.slf4j.nop)
 }
 
 android {
@@ -59,10 +62,26 @@ android {
     signingConfigs {
         create("dev") {
             val keystorePath = getSecret("DEV_KEYSTORE_PATH", "keystores/debug.keystore")
-            storeFile = rootProject.file(keystorePath)
-            storePassword = getSecret("DEV_KEYSTORE_PASSWORD", "android")
-            keyAlias = getSecret("DEV_KEY_ALIAS", "androiddebugkey")
-            keyPassword = getSecret("DEV_KEY_PASSWORD", "android")
+            val keystoreFile = rootProject.file(keystorePath)
+            if (keystoreFile.exists()) {
+                storeFile = keystoreFile
+                storePassword = getSecret("DEV_KEYSTORE_PASSWORD", "android")
+                keyAlias = getSecret("DEV_KEY_ALIAS", "androiddebugkey")
+                keyPassword = getSecret("DEV_KEY_PASSWORD", "android")
+            } else {
+                val defaultKeystore = file("${System.getProperty("user.home")}/.android/debug.keystore")
+                if (defaultKeystore.exists()) {
+                    storeFile = defaultKeystore
+                    storePassword = "android"
+                    keyAlias = "androiddebugkey"
+                    keyPassword = "android"
+                } else {
+                    storeFile = keystoreFile
+                    storePassword = getSecret("DEV_KEYSTORE_PASSWORD", "android")
+                    keyAlias = getSecret("DEV_KEY_ALIAS", "androiddebugkey")
+                    keyPassword = getSecret("DEV_KEY_PASSWORD", "android")
+                }
+            }
         }
         create("staging") {
             val keystorePath = getSecret("STAGING_KEYSTORE_PATH")
