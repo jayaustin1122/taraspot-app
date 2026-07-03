@@ -66,6 +66,7 @@ kotlin {
                 implementation(project(":core:common"))
                 implementation(libs.sqldelight.runtime)
                 implementation(libs.sqldelight.coroutines.extensions)
+                implementation(libs.koin.core)
             }
         }
 

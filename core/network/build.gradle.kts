@@ -65,6 +65,7 @@ kotlin {
                 implementation(libs.kotlin.stdlib)
                 implementation(project(":core:common"))
                 implementation(libs.bundles.ktor.common)
+                implementation(libs.koin.core)
             }
         }
 

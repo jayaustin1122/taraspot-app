@@ -64,6 +64,7 @@ kotlin {
                 implementation(libs.kotlin.stdlib)
                 implementation(project(":core:common"))
                 implementation(project(":core:datastore"))
+                implementation(libs.koin.core)
             }
         }
 

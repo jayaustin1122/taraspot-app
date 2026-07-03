@@ -1,0 +1,4 @@
+-- Dummy schema for generating TaraSpotDatabase interface
+CREATE TABLE DummyEntity (
+    id INTEGER PRIMARY KEY AUTOINCREMENT
+);

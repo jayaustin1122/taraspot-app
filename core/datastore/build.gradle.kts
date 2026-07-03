@@ -63,8 +63,10 @@ kotlin {
             dependencies {
                 implementation(libs.kotlin.stdlib)
                 implementation(project(":core:common"))
-                implementation(libs.multiplatform.settings)
-                implementation(libs.multiplatform.settings.coroutines)
+                implementation(libs.multiplatformSettings)
+                implementation(libs.multiplatformSettingsCoroutines)
+                implementation(libs.multiplatformSettingsNoArg)
+                implementation(libs.koin.core)
             }
         }
 
