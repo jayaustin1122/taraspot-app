@@ -47,6 +47,24 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+
+            // Features
+            implementation(project(":feature:auth"))
+            implementation(project(":feature:home"))
+
+            // Cores
+            implementation(project(":core:common"))
+            implementation(project(":core:network"))
+            implementation(project(":core:database"))
+            implementation(project(":core:datastore"))
+            implementation(project(":core:session"))
+            implementation(project(":core:designsystem"))
+            implementation(project(":core:navigation"))
+            implementation(project(":core:ui"))
+
+            // DI
+            implementation(libs.koin.core)
+            implementation(libs.bundles.koin.compose.bundle)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

@@ -28,5 +28,15 @@ dependencyResolutionManagement {
     }
 }
 
-include(":androidApp")
+include(":composeApp")
 include(":shared")
+include(":core:common")
+include(":core:network")
+include(":core:database")
+include(":core:datastore")
+include(":core:designsystem")
+include(":core:navigation")
+include(":core:ui")
+include(":core:session")
+include(":feature:auth")
+include(":feature:home")
