@@ -35,22 +35,25 @@ kotlin {
     // project can be found here:
     // https://developer.android.com/kotlin/multiplatform/migrate
     val xcfName = "core:databaseKit"
+    if (org.gradle.internal.os.OperatingSystem.current().isMacOsX) {
 
-    iosX64 {
-        binaries.framework {
-            baseName = xcfName
+
+        iosX64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
-    }
 
-    iosArm64 {
-        binaries.framework {
-            baseName = xcfName
+        iosArm64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
-    }
 
-    iosSimulatorArm64 {
-        binaries.framework {
-            baseName = xcfName
+        iosSimulatorArm64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
     }
 

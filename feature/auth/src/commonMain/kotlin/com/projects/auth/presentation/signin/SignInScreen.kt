@@ -72,6 +72,7 @@ fun SignInScreen(
                     } else {
                         toastMessage = "Login successful!"
                     }
+                    navController.goToHome()
                 }
 
                 is SignInEvent.Error -> {

@@ -35,22 +35,25 @@ kotlin {
     // project can be found here:
     // https://developer.android.com/kotlin/multiplatform/migrate
     val xcfName = "core:networkKit"
+    if (org.gradle.internal.os.OperatingSystem.current().isMacOsX) {
 
-    iosX64 {
-        binaries.framework {
-            baseName = xcfName
+
+        iosX64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
-    }
 
-    iosArm64 {
-        binaries.framework {
-            baseName = xcfName
+        iosArm64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
-    }
 
-    iosSimulatorArm64 {
-        binaries.framework {
-            baseName = xcfName
+        iosSimulatorArm64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
     }
 
@@ -66,7 +69,7 @@ kotlin {
                 implementation(project(":core:common"))
                 implementation(libs.bundles.ktor.common)
                 implementation(libs.koin.core)
-                implementation(libs.napier)
+                api(libs.napier)
                 implementation(libs.xmlutil.serialization)
                 implementation(libs.ktor.serialization.kotlinx.xml)
             }

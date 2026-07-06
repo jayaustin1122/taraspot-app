@@ -1,7 +1,8 @@
 package com.projects.session.di
 
+import com.projects.session.SessionManager
 import org.koin.dsl.module
 
 val sessionModule = module {
-    // Session state definitions will go here
+    single { SessionManager(get()) }
 }

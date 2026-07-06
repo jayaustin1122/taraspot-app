@@ -38,21 +38,21 @@ kotlin {
     // https://developer.android.com/kotlin/multiplatform/migrate
     val xcfName = "core:navigationKit"
 
-    iosX64 {
-        binaries.framework {
-            baseName = xcfName
+    if (org.gradle.internal.os.OperatingSystem.current().isMacOsX) {
+        iosX64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
-    }
-
-    iosArm64 {
-        binaries.framework {
-            baseName = xcfName
+        iosArm64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
-    }
-
-    iosSimulatorArm64 {
-        binaries.framework {
-            baseName = xcfName
+        iosSimulatorArm64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
     }
 
@@ -68,12 +68,15 @@ kotlin {
                 implementation(project(":core:common"))
                 implementation(project(":feature:auth"))
                 implementation(project(":feature:home"))
+                implementation(project(":core:session"))
                 implementation(libs.navigation.compose)
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)
                 implementation(libs.compose.material3)
                 implementation(libs.compose.ui)
                 implementation(libs.kotlinx.serialization.json)
+                implementation(libs.koin.core)
+                implementation(libs.bundles.koin.compose.bundle)
             }
         }
 

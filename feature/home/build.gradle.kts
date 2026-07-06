@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.androidLint)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
@@ -36,22 +37,25 @@ kotlin {
     // project can be found here:
     // https://developer.android.com/kotlin/multiplatform/migrate
     val xcfName = "feature:homeKit"
+    if (org.gradle.internal.os.OperatingSystem.current().isMacOsX) {
 
-    iosX64 {
-        binaries.framework {
-            baseName = xcfName
+
+        iosX64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
-    }
 
-    iosArm64 {
-        binaries.framework {
-            baseName = xcfName
+        iosArm64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
-    }
 
-    iosSimulatorArm64 {
-        binaries.framework {
-            baseName = xcfName
+        iosSimulatorArm64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
     }
 
@@ -73,6 +77,11 @@ kotlin {
                 implementation(project(":core:ui"))
                 implementation(libs.koin.core)
                 implementation(libs.bundles.koin.compose.bundle)
+                implementation(libs.navigation.compose)
+                implementation(libs.compose.runtime)
+                implementation(libs.compose.foundation)
+                implementation(libs.compose.material3)
+                implementation(libs.compose.ui)
             }
         }
 

@@ -34,22 +34,25 @@ kotlin {
     // project can be found here:
     // https://developer.android.com/kotlin/multiplatform/migrate
     val xcfName = "core:datastoreKit"
+    if (org.gradle.internal.os.OperatingSystem.current().isMacOsX) {
 
-    iosX64 {
-        binaries.framework {
-            baseName = xcfName
+
+        iosX64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
-    }
 
-    iosArm64 {
-        binaries.framework {
-            baseName = xcfName
+        iosArm64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
-    }
 
-    iosSimulatorArm64 {
-        binaries.framework {
-            baseName = xcfName
+        iosSimulatorArm64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
     }
 
@@ -63,7 +66,7 @@ kotlin {
             dependencies {
                 implementation(libs.kotlin.stdlib)
                 implementation(project(":core:common"))
-                implementation(libs.multiplatformSettings)
+                api(libs.multiplatformSettings)
                 implementation(libs.multiplatformSettingsCoroutines)
                 implementation(libs.multiplatformSettingsNoArg)
                 implementation(libs.koin.core)

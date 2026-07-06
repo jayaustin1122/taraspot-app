@@ -74,6 +74,7 @@ fun SignUpScreen(
                     } else {
                         "SignUp successful!"
                     }
+                    navController.goToHome()
                 }
 
                 is SignUpEvent.Error -> {

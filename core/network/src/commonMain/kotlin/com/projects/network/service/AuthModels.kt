@@ -14,7 +14,6 @@ data class SignInData(
     val refreshToken: String
 )
 
-
 @Serializable
 data class SignInResponse(
     val success: Boolean,

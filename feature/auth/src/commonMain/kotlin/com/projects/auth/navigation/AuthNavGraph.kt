@@ -10,9 +10,7 @@ import com.projects.auth.presentation.signin.SignInViewModel
 import com.projects.auth.presentation.signin.signup.SignUpViewmodel
 import org.koin.compose.viewmodel.koinViewModel
 
-fun NavGraphBuilder.authNavGraph(navController: NavHostController) {
-    val authNav = AuthNavigation(navController)
-
+fun NavGraphBuilder.authNavGraph(authNav: AuthNavHandler) {
     navigation<AuthRoute.Graph>(
         startDestination = AuthRoute.SignIn
     ) {

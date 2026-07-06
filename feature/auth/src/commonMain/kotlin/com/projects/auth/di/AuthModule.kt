@@ -6,6 +6,6 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val authModule = module {
-    viewModel { SignInViewModel(get()) }
-    viewModel { SignUpViewmodel(get()) }
+    viewModel { SignInViewModel(get(), get()) }
+    viewModel { SignUpViewmodel(get(), get()) }
 }

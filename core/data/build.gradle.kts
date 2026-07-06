@@ -14,22 +14,25 @@ kotlin {
     }
 
     val xcfName = "core:dataKit"
+    if (org.gradle.internal.os.OperatingSystem.current().isMacOsX) {
 
-    iosX64 {
-        binaries.framework {
-            baseName = xcfName
+
+        iosX64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
-    }
 
-    iosArm64 {
-        binaries.framework {
-            baseName = xcfName
+        iosArm64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
-    }
 
-    iosSimulatorArm64 {
-        binaries.framework {
-            baseName = xcfName
+        iosSimulatorArm64 {
+            binaries.framework {
+                baseName = xcfName
+            }
         }
     }
 

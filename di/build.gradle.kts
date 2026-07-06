@@ -36,58 +36,61 @@ kotlin {
     // project can be found here:
     // https://developer.android.com/kotlin/multiplatform/migrate
     val xcfName = "Shared"
+    if (org.gradle.internal.os.OperatingSystem.current().isMacOsX) {
 
-    iosX64 {
-        binaries.framework {
-            baseName = xcfName
-            export(project(":feature:auth"))
-            export(project(":feature:home"))
-            export(project(":core:common"))
-            export(project(":core:network"))
-            export(project(":core:database"))
-            export(project(":core:datastore"))
-            export(project(":core:session"))
-            export(project(":core:designsystem"))
-            export(project(":core:navigation"))
-            export(project(":core:ui"))
-            export(project(":core:domain"))
-            export(project(":core:data"))
+
+        iosX64 {
+            binaries.framework {
+                baseName = xcfName
+                export(project(":feature:auth"))
+                export(project(":feature:home"))
+                export(project(":core:common"))
+                export(project(":core:network"))
+                export(project(":core:database"))
+                export(project(":core:datastore"))
+                export(project(":core:session"))
+                export(project(":core:designsystem"))
+                export(project(":core:navigation"))
+                export(project(":core:ui"))
+                export(project(":core:domain"))
+                export(project(":core:data"))
+            }
         }
-    }
 
-    iosArm64 {
-        binaries.framework {
-            baseName = xcfName
-            export(project(":feature:auth"))
-            export(project(":feature:home"))
-            export(project(":core:common"))
-            export(project(":core:network"))
-            export(project(":core:database"))
-            export(project(":core:datastore"))
-            export(project(":core:session"))
-            export(project(":core:designsystem"))
-            export(project(":core:navigation"))
-            export(project(":core:ui"))
-            export(project(":core:domain"))
-            export(project(":core:data"))
+        iosArm64 {
+            binaries.framework {
+                baseName = xcfName
+                export(project(":feature:auth"))
+                export(project(":feature:home"))
+                export(project(":core:common"))
+                export(project(":core:network"))
+                export(project(":core:database"))
+                export(project(":core:datastore"))
+                export(project(":core:session"))
+                export(project(":core:designsystem"))
+                export(project(":core:navigation"))
+                export(project(":core:ui"))
+                export(project(":core:domain"))
+                export(project(":core:data"))
+            }
         }
-    }
 
-    iosSimulatorArm64 {
-        binaries.framework {
-            baseName = xcfName
-            export(project(":feature:auth"))
-            export(project(":feature:home"))
-            export(project(":core:common"))
-            export(project(":core:network"))
-            export(project(":core:database"))
-            export(project(":core:datastore"))
-            export(project(":core:session"))
-            export(project(":core:designsystem"))
-            export(project(":core:navigation"))
-            export(project(":core:ui"))
-            export(project(":core:domain"))
-            export(project(":core:data"))
+        iosSimulatorArm64 {
+            binaries.framework {
+                baseName = xcfName
+                export(project(":feature:auth"))
+                export(project(":feature:home"))
+                export(project(":core:common"))
+                export(project(":core:network"))
+                export(project(":core:database"))
+                export(project(":core:datastore"))
+                export(project(":core:session"))
+                export(project(":core:designsystem"))
+                export(project(":core:navigation"))
+                export(project(":core:ui"))
+                export(project(":core:domain"))
+                export(project(":core:data"))
+            }
         }
     }
 

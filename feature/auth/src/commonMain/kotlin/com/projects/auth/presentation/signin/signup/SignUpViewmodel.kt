@@ -3,7 +3,9 @@ package com.projects.auth.presentation.signin.signup
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.projects.common.network.Response
+import com.projects.common.util.JwtParser
 import com.projects.domain.usecase.SignUpUseCase
+import com.projects.session.SessionManager
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -35,7 +37,8 @@ data class SignUpUiState(
 )
 
 class SignUpViewmodel(
-    private val signUpUseCase: SignUpUseCase
+    private val signUpUseCase: SignUpUseCase,
+    private val sessionManager: SessionManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SignUpUiState())
@@ -121,6 +124,13 @@ class SignUpViewmodel(
             when (val response = signUpUseCase(name, email, password)) {
                 is Response.Success -> {
                     val token = response.data?.accessToken ?: "No token found"
+                    val payload = JwtParser.parse(token)
+                    sessionManager.saveSession(
+                        token = token,
+                        userId = payload?.id,
+                        email = payload?.email,
+                        role = payload?.role
+                    )
                     _uiState.update {
                         it.copy(
                             isLoading = false,

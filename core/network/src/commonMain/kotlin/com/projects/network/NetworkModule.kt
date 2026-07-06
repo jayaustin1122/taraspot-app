@@ -19,7 +19,7 @@ import org.koin.core.qualifier.named
 
 fun createHttpClient(withLog: Boolean) = HttpClient {
     if (withLog) install(Logging) {
-        level = LogLevel.HEADERS
+        level = LogLevel.ALL
         logger = object : Logger {
             override fun log(message: String) {
                 Napier.v(tag = "HttpClient", message = message)
