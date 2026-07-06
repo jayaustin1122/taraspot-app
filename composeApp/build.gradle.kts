@@ -15,6 +15,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
@@ -26,6 +27,7 @@ kotlin {
 dependencies {
     // Dependency Injection Hub (brings in all features & cores transitively)
     implementation(project(":di"))
+    implementation(project(":core:navigation"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.material3)
@@ -35,6 +37,9 @@ dependencies {
     // Koin DI
     implementation(libs.koin.android)
     implementation(libs.bundles.koin.compose.bundle)
+
+    // Serialization
+    implementation(libs.kotlinx.serialization.json)
 
     // Silence SLF4J warnings
     implementation(libs.slf4j.nop)

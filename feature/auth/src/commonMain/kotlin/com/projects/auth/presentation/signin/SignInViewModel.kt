@@ -1,4 +1,4 @@
-package com.projects.auth.presentation
+package com.projects.auth.presentation.signin
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -11,14 +11,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-// Actions from UI to ViewModel
 sealed interface SignInUiEvent {
     data class EmailChanged(val email: String) : SignInUiEvent
     data class PasswordChanged(val password: String) : SignInUiEvent
     object SignInClicked : SignInUiEvent
 }
 
-// One-time events/effects from ViewModel to UI
 sealed interface SignInEvent {
     data class Success(val token: String) : SignInEvent
     data class Error(val message: String) : SignInEvent
@@ -45,11 +43,25 @@ class SignInViewModel(
     fun onEvent(event: SignInUiEvent) {
         when (event) {
             is SignInUiEvent.EmailChanged -> {
-                _uiState.update { it.copy(email = event.email, errorMessage = null, successMessage = null) }
+                _uiState.update {
+                    it.copy(
+                        email = event.email,
+                        errorMessage = null,
+                        successMessage = null
+                    )
+                }
             }
+
             is SignInUiEvent.PasswordChanged -> {
-                _uiState.update { it.copy(password = event.password, errorMessage = null, successMessage = null) }
+                _uiState.update {
+                    it.copy(
+                        password = event.password,
+                        errorMessage = null,
+                        successMessage = null
+                    )
+                }
             }
+
             SignInUiEvent.SignInClicked -> {
                 signIn()
             }
@@ -66,7 +78,13 @@ class SignInViewModel(
         }
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null, successMessage = null) }
+            _uiState.update {
+                it.copy(
+                    isLoading = true,
+                    errorMessage = null,
+                    successMessage = null
+                )
+            }
 
             when (val response = signInUseCase(email, password)) {
                 is Response.Success -> {
@@ -79,6 +97,7 @@ class SignInViewModel(
                     }
                     _eventFlow.emit(SignInEvent.Success(token))
                 }
+
                 is Response.Error -> {
                     val message = response.message ?: "Authentication failed"
                     _uiState.update {
@@ -89,6 +108,7 @@ class SignInViewModel(
                     }
                     _eventFlow.emit(SignInEvent.Error(message))
                 }
+
                 is Response.Loading -> {
                     _uiState.update { it.copy(isLoading = true) }
                 }

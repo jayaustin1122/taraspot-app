@@ -100,8 +100,6 @@ kotlin {
         commonMain {
             dependencies {
                 implementation(libs.kotlin.stdlib)
-                api(project(":feature:auth"))
-                api(project(":feature:home"))
                 api(project(":core:common"))
                 api(project(":core:network"))
                 api(project(":core:database"))
@@ -112,6 +110,8 @@ kotlin {
                 api(project(":core:ui"))
                 api(project(":core:domain"))
                 api(project(":core:data"))
+                api(project(":feature:auth"))
+                api(project(":feature:home"))
                 api(libs.koin.core)
                 api(libs.bundles.koin.compose.bundle)
             }

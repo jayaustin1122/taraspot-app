@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.androidLint)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
@@ -66,7 +67,6 @@ kotlin {
                 implementation(libs.kotlin.stdlib)
                 implementation(project(":core:domain"))
                 implementation(project(":core:designsystem"))
-                implementation(project(":core:navigation"))
                 implementation(project(":core:ui"))
                 implementation(libs.koin.core)
                 implementation(libs.bundles.koin.compose.bundle)
@@ -76,6 +76,8 @@ kotlin {
                 implementation(libs.compose.foundation)
                 implementation(libs.compose.material3)
                 implementation(libs.compose.ui)
+                implementation(libs.navigation.compose)
+                implementation(libs.kotlinx.serialization.json)
             }
         }
 

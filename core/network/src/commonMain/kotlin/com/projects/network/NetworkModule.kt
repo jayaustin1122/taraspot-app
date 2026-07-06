@@ -14,6 +14,9 @@ import io.ktor.serialization.kotlinx.xml.xml
 import nl.adaptivity.xmlutil.serialization.XML
 import org.koin.dsl.module
 
+import com.projects.network.util.ApiClient
+import org.koin.core.qualifier.named
+
 fun createHttpClient(withLog: Boolean) = HttpClient {
     if (withLog) install(Logging) {
         level = LogLevel.HEADERS
@@ -39,4 +42,9 @@ fun createHttpClient(withLog: Boolean) = HttpClient {
 
 val networkModule = module {
     single { createHttpClient(withLog = true) }
+    single {
+        val baseUrl = getOrNull<String>(named("baseUrl")) ?: ""
+        ApiClient(get(), baseUrl)
+    }
 }
+
